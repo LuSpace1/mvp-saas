@@ -1,4 +1,5 @@
 """Punto de entrada del backend.
+
 Levanta la aplicación FastAPI, configura CORS y monta los routers
 de la plataforma SaaS multi-tenant.
 """
@@ -6,6 +7,9 @@ de la plataforma SaaS multi-tenant.
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
+
+from core.config import settings
+from routers.auth import router as auth_router
 
 load_dotenv()
 
@@ -15,14 +19,16 @@ app = FastAPI(
     version="0.1.0",
 )
 
-# Configuración de CORS (Cross-Origin Resource Sharing)
+# CORS: con cookies HttpOnly el origen debe ser explícito (nunca "*").
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # En desarrollo permitimos todos. Cambiar en producción.
+    allow_origins=[settings.FRONTEND_ORIGIN],
     allow_credentials=True,
-    allow_methods=["*"],  # Permite GET, POST, PUT, DELETE, etc.
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "Accept"],
 )
+
+app.include_router(auth_router)
 
 
 # Endpoint de Health Check
