@@ -1,7 +1,7 @@
 # MVP SaaS — Guía para agentes OpenCode
 
 ## Stack
-- **Backend**: FastAPI + SQLAlchemy async + asyncpg + Alembic (Python 3.13, uv)
+- **Backend**: FastAPI + SQLAlchemy async + asyncpg + Alembic (Python 3.14, uv)
 - **Frontend**: React 19 + Vite 8 + TailwindCSS 4.3 + TypeScript 6 + pnpm, react-router-dom, react-i18next, lucide-react
 - **BD**: PostgreSQL 16+, multi-tenant lógico por `tenant_id`, JSONB para campos multilingüe
 - **Autenticación**: JWT (primario, firma tenant_id/slug/enabled_modules) + Google OAuth 2.0 (secundario)

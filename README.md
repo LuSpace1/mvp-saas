@@ -6,7 +6,7 @@ Plataforma SaaS multi-tenant para la industria gastronómica local y nacional ch
 
 | Capa | Tecnología |
 |------|-----------|
-| **Backend** | FastAPI + SQLAlchemy ORM (Python 3.13 + uv) |
+| **Backend** | FastAPI + SQLAlchemy ORM (Python 3.14 + uv) |
 | **Frontend** | React 19 + Vite + TailwindCSS |
 | **Base de datos** | PostgreSQL (single instance, multi-tenant lógico)
 | **Auth** | JWT + Google OAuth 2.0 | A futuro se agregaran mas metodos de autenticacion.
@@ -36,7 +36,7 @@ Monolito multi-tenant: un solo backend + una sola base de datos PostgreSQL con a
 
 ## Requisitos
 
-- Python 3.13+
+- Python 3.14+
 - uv (gestor de proyectos Python)
 - Node.js 20+ y pnpm 11+
 - PostgreSQL 16+ 
