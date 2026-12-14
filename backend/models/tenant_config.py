@@ -4,8 +4,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from sqlalchemy import ForeignKey, Integer, String
+from sqlalchemy import ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
+
 from database import Base
 
 if TYPE_CHECKING:
@@ -18,8 +19,9 @@ class TenantConfig(Base):
     __tablename__ = "tenant_configs"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    tenant_id: Mapped[int] = mapped_column(ForeignKey("tenants.id"), unique=True)
-    template_id: Mapped[int] = mapped_column(Integer, default=1)
+    tenant_id: Mapped[int] = mapped_column(
+        ForeignKey("tenants.id", ondelete="CASCADE"), unique=True, index=True
+    )
     logo_url: Mapped[str | None] = mapped_column(String(255))
     primary_color: Mapped[str] = mapped_column(String(50), default="#000000")
     secondary_color: Mapped[str] = mapped_column(String(50), default="#FFFFFF")
@@ -28,5 +30,5 @@ class TenantConfig(Base):
     whatsapp_link: Mapped[str | None] = mapped_column(String(255))
     pdf_backup_url: Mapped[str | None] = mapped_column(String(255))
 
-    # Relación bidireccional
+    # Relación bidireccional 1:1
     tenant: Mapped["Tenant"] = relationship(back_populates="config")

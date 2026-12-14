@@ -3,13 +3,19 @@
 # pylint: disable=no-member, import-error
 import asyncio
 from logging.config import fileConfig
+
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
+
+import models  # noqa: F401  # pylint: disable=unused-import
 from alembic import context
-from database import Base
+from database import DATABASE_URL, Base
 
 config = context.config
+
+# La URL se toma de DATABASE_URL (.env) y nunca del alembic.ini.
+config.set_main_option("sqlalchemy.url", DATABASE_URL)
 
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
