@@ -1,4 +1,3 @@
-import React from 'react';
 import { Nav } from '../components/landing/Nav';
 import { Hero } from '../components/landing/Hero';
 import { Benefits } from '../components/landing/Benefits';

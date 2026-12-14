@@ -1,4 +1,4 @@
-import React from 'react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 export const Nav = () => {
@@ -22,9 +22,9 @@ export const Nav = () => {
           <button onClick={toggleLang} className="text-muted text-[0.78rem] font-semibold hover:text-text transition-colors">
             {i18n.language.toUpperCase()}
           </button>
-          <button className="bg-transparent text-rose border-[1.5px] border-rose rounded-full px-4 py-1.5 font-sans text-[0.78rem] font-semibold cursor-pointer hover:bg-rose hover:text-white transition-all">
+          <Link to="/admin/login" className="inline-flex items-center justify-center bg-transparent text-rose border-[1.5px] border-rose rounded-full px-4 py-1.5 font-sans text-[0.78rem] font-semibold cursor-pointer hover:bg-rose hover:text-white transition-all">
             {t('nav.login')}
-          </button>
+          </Link>
           <button className="bg-gold text-white border-none rounded-full px-5 py-2.5 font-sans text-[0.86rem] font-semibold cursor-pointer hover:-translate-y-[2px] hover:shadow-[0_10px_30px_rgba(167,126,96,0.38)] transition-all">
             {t('nav.demo')}
           </button>

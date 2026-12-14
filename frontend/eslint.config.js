@@ -19,4 +19,12 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    // `AuthContext.tsx` expone a propósito el provider y el hook `useAuth`
+    // juntos: patrón estándar de React que Fast Refresh no necesita recargar.
+    files: ['src/admin/context/AuthContext.tsx'],
+    rules: {
+      'react-refresh/only-export-components': ['error', { allowExportNames: ['useAuth'] }],
+    },
+  },
 ])
