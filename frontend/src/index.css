@@ -1,14 +1,207 @@
 @import "tailwindcss";
 
+/* Modo oscuro por clase (.dark en <html>) para controlarlo con el botón. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  --color-gold: #A77E60;
-  --color-rose: #A76066;
-  --color-mauve: #A76089;
-  --color-bg: #F2E8DF;
-  --color-surface: rgba(255, 255, 255, 0.50);
-  --color-border: rgba(255, 255, 255, 0.72);
-  --color-text: #2E1A0E;
-  --color-muted: #7A5C48;
+  /* Paleta minimalista: blanco, negro y verde de acento (#084d0b).
+     `gold` se mantiene como alias del verde de relleno (botones/círculos activos)
+     y `brand` es el verde de acento para texto, bordes y tintes suaves. */
+  --color-gold: #084d0b;
+  --color-brand: #084d0b;
+  --color-rose: #0a0a0a;
+  --color-mauve: #084d0b;
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-border: rgba(10, 10, 10, 0.1);
+  --color-text: #0a0a0a;
+  --color-muted: #5f5f5f;
+
+  /* Tokens semánticos shadcn/Cult UI mapeados a la paleta blanco/negro/verde */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #084d0b;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f4;
+  --secondary-foreground: #0a0a0a;
+  --muted: #f4f4f4;
+  --muted-foreground: #5f5f5f;
+  --accent: #084d0b;
+  --accent-foreground: #ffffff;
+  --destructive: #0a0a0a;
+  --destructive-foreground: #ffffff;
+  --border: rgba(10, 10, 10, 0.1);
+  --input: rgba(10, 10, 10, 0.14);
+  --ring: #084d0b;
+  --radius: 1rem;
+  --sidebar: rgba(255, 255, 255, 0.6);
+  --sidebar-foreground: #0a0a0a;
+  --sidebar-primary: #084d0b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(8, 77, 11, 0.1);
+  --sidebar-accent-foreground: #084d0b;
+  --sidebar-border: rgba(10, 10, 10, 0.08);
+  --sidebar-ring: #084d0b;
+
+  /* Cristal del sidebar (modo claro) */
+  --glass-highlight: rgba(255, 255, 255, 0.95);
+  --glass-dot-ring: #ffffff;
+  --glass-ring: rgba(255, 255, 255, 0.7);
+  --glass-rail-bg: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.94),
+    rgba(255, 255, 255, 0.62) 45%,
+    rgba(255, 255, 255, 0.86)
+  );
+  --glass-rail-shadow:
+    0 24px 60px -24px rgba(0, 0, 0, 0.22),
+    0 4px 16px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.04);
+  --glass-panel-bg: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.99),
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(255, 255, 255, 0.98)
+  );
+  --glass-panel-shadow:
+    0 22px 50px -20px rgba(0, 0, 0, 0.25),
+    0 2px 8px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --glass-chip-bg: rgba(255, 255, 255, 0.75);
+  --glass-chip-strong-bg: rgba(255, 255, 255, 0.86);
+  --glass-tooltip-bg: rgba(255, 255, 255, 0.95);
+}
+
+.dark {
+  --color-bg: #0a0a0a;
+  --color-surface: #151515;
+  --color-border: rgba(255, 255, 255, 0.12);
+  --color-text: #f5f5f5;
+  --color-muted: #a3a3a3;
+  --color-gold: #0d7a17;
+  --color-brand: #4ade80;
+  --color-rose: #f5f5f5;
+  --color-mauve: #4ade80;
+
+  --background: #0a0a0a;
+  --foreground: #f5f5f5;
+  --card: #151515;
+  --card-foreground: #f5f5f5;
+  --popover: #151515;
+  --popover-foreground: #f5f5f5;
+  --primary: #0d7a17;
+  --primary-foreground: #ffffff;
+  --secondary: #1f1f1f;
+  --secondary-foreground: #f5f5f5;
+  --muted: #1f1f1f;
+  --muted-foreground: #a3a3a3;
+  --accent: #4ade80;
+  --accent-foreground: #0a0a0a;
+  --destructive: #f5f5f5;
+  --destructive-foreground: #0a0a0a;
+  --border: rgba(255, 255, 255, 0.12);
+  --input: rgba(255, 255, 255, 0.16);
+  --ring: #4ade80;
+  --sidebar: rgba(255, 255, 255, 0.05);
+  --sidebar-foreground: #f5f5f5;
+  --sidebar-primary: #0d7a17;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(74, 222, 128, 0.12);
+  --sidebar-accent-foreground: #4ade80;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #4ade80;
+
+  /* Cristal del sidebar (modo oscuro): mismo efecto translúcido y nítido */
+  --glass-highlight: rgba(255, 255, 255, 0.14);
+  --glass-dot-ring: #151515;
+  --glass-ring: rgba(255, 255, 255, 0.12);
+  --glass-rail-bg: linear-gradient(
+    160deg,
+    rgba(44, 44, 44, 0.88),
+    rgba(18, 18, 18, 0.55) 45%,
+    rgba(32, 32, 32, 0.82)
+  );
+  --glass-rail-shadow:
+    0 24px 60px -24px rgba(0, 0, 0, 0.85),
+    0 4px 16px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+  --glass-panel-bg: linear-gradient(
+    155deg,
+    rgba(40, 40, 40, 0.99),
+    rgba(22, 22, 22, 0.97) 50%,
+    rgba(30, 30, 30, 0.98)
+  );
+  --glass-panel-shadow:
+    0 22px 50px -20px rgba(0, 0, 0, 0.85),
+    0 2px 8px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --glass-chip-bg: rgba(255, 255, 255, 0.06);
+  --glass-chip-strong-bg: rgba(255, 255, 255, 0.09);
+  --glass-tooltip-bg: rgba(28, 28, 28, 0.96);
+  color-scheme: dark;
+}
+
+@layer components {
+  .admin-glass-rail {
+    border: 1px solid var(--color-border);
+    background-image: var(--glass-rail-bg);
+    box-shadow: var(--glass-rail-shadow), 0 0 0 1px var(--glass-ring);
+  }
+
+  .admin-glass-panel {
+    border: 1px solid var(--color-border);
+    background-image: var(--glass-panel-bg);
+    box-shadow: var(--glass-panel-shadow), 0 0 0 1px var(--glass-ring);
+  }
+
+  .admin-glass-chip {
+    border: 1px solid var(--color-border);
+    background-color: var(--glass-chip-bg);
+  }
+
+  .admin-glass-chip-strong {
+    border: 1px solid var(--color-border);
+    background-color: var(--glass-chip-strong-bg);
+  }
+
+  .admin-glass-tooltip {
+    border: 1px solid var(--color-border);
+    background-color: var(--glass-tooltip-bg);
+  }
 }
 
 @layer base {
@@ -17,6 +210,6 @@
   }
 
   body {
-    @apply bg-bg text-text overflow-x-hidden font-sans;
+    @apply bg-bg text-text overflow-x-hidden font-sans transition-colors duration-200;
   }
 }

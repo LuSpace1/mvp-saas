@@ -4,6 +4,7 @@ import { Link, Navigate } from 'react-router-dom';
 import { Eye, EyeOff, Loader2, LogIn } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { ApiError } from '../../lib/apiClient';
+import { ThemeToggle } from '@/components/ui/theme-toggle';
 
 // --- Google Identity Services (tipado mínimo, sin librerías externas) ---
 
@@ -180,7 +181,7 @@ export function LoginPage() {
     return (
       <main className="min-h-screen flex items-center justify-center px-4">
         <div className="flex items-center gap-3 text-muted">
-          <Loader2 className="w-5 h-5 animate-spin text-gold" aria-hidden="true" />
+          <Loader2 className="w-5 h-5 animate-spin text-brand" aria-hidden="true" />
           <span className="text-sm font-medium">Verificando tu sesión…</span>
         </div>
       </main>
@@ -213,12 +214,15 @@ export function LoginPage() {
   };
 
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center px-4 py-10 sm:py-14">
+    <main className="relative min-h-screen flex flex-col items-center justify-center px-4 py-10 sm:py-14">
+      <div className="absolute right-4 top-4 sm:right-6 sm:top-6">
+        <ThemeToggle />
+      </div>
       <div className="w-full max-w-md">
         <header className="mb-8 text-center">
           <Link
             to="/"
-            className="inline-block font-serif text-[1.6rem] font-bold tracking-tight text-text hover:text-gold transition-colors"
+            className="inline-block font-serif text-[1.6rem] font-bold tracking-tight text-text hover:text-brand transition-colors"
           >
             MiniMenu
           </Link>
@@ -230,7 +234,7 @@ export function LoginPage() {
           </p>
         </header>
 
-        <section className="rounded-3xl border border-border bg-surface p-6 sm:p-8 shadow-[0_18px_60px_rgba(46,26,14,0.08)] backdrop-blur">
+        <section className="rounded-[2rem] border border-border bg-surface p-6 shadow-[0_18px_50px_-30px_rgba(0,0,0,0.22)] dark:shadow-none sm:p-8">
           <form onSubmit={handleSubmit} className="space-y-5" noValidate>
             <div>
               <label
@@ -248,7 +252,7 @@ export function LoginPage() {
                 value={identifier}
                 onChange={(event) => setIdentifier(event.target.value)}
                 disabled={isSubmitting}
-                className="w-full rounded-2xl border border-border bg-white/60 px-4 py-3 text-sm text-text placeholder:text-muted/60 transition-colors focus:border-gold/60 focus:outline-none focus:ring-2 focus:ring-gold/25 disabled:opacity-60"
+                className="w-full rounded-2xl border border-border bg-bg px-4 py-3 text-sm text-text placeholder:text-muted/60 transition-colors focus:border-brand/60 focus:outline-none focus:ring-2 focus:ring-brand/25 disabled:opacity-60"
               />
             </div>
 
@@ -269,14 +273,14 @@ export function LoginPage() {
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   disabled={isSubmitting}
-                  className="w-full rounded-2xl border border-border bg-white/60 py-3 pl-4 pr-12 text-sm text-text placeholder:text-muted/60 transition-colors focus:border-gold/60 focus:outline-none focus:ring-2 focus:ring-gold/25 disabled:opacity-60"
+                  className="w-full rounded-2xl border border-border bg-bg py-3 pl-4 pr-12 text-sm text-text placeholder:text-muted/60 transition-colors focus:border-brand/60 focus:outline-none focus:ring-2 focus:ring-brand/25 disabled:opacity-60"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((visible) => !visible)}
                   aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
                   aria-pressed={showPassword}
-                  className="absolute inset-y-0 right-1 flex w-10 items-center justify-center rounded-xl text-muted transition-colors hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/40"
+                  className="absolute inset-y-0 right-1 flex w-10 items-center justify-center rounded-xl text-muted transition-colors hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
                 >
                   {showPassword ? (
                     <EyeOff className="h-4.5 w-4.5" aria-hidden="true" />
@@ -299,7 +303,7 @@ export function LoginPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-5 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-[1px] hover:shadow-[0_12px_32px_rgba(167,126,96,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50 focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-none"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-5 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-[1px] hover:shadow-[0_12px_32px_rgba(8,77,11,0.32)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-none"
             >
               {isSubmitting ? (
                 <>
@@ -338,7 +342,7 @@ export function LoginPage() {
                 type="button"
                 disabled
                 aria-disabled="true"
-                className="inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-full border-[1.5px] border-border bg-white/40 px-5 py-3 text-sm font-semibold text-muted opacity-70"
+                className="inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-full border-[1.5px] border-border bg-surface px-5 py-3 text-sm font-semibold text-muted opacity-70"
               >
                 Continuar con Google
               </button>

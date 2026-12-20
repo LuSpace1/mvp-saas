@@ -15,7 +15,7 @@ export const ProductShowcase = () => {
   return (
     <section id="products" className="relative py-[100px] px-[7%] overflow-hidden">
       <div className="text-center mb-[56px] relative z-10">
-        <div className="inline-block text-[0.76rem] font-bold tracking-[0.15em] uppercase px-3.5 py-1.5 rounded-full mb-3.5 bg-[rgba(167,96,137,0.13)] text-mauve">
+        <div className="inline-block text-[0.76rem] font-bold tracking-[0.15em] uppercase px-3.5 py-1.5 rounded-full mb-3.5 bg-brand/10 text-brand">
           {t('showcase.badge')}
         </div>
         <h2 className="font-serif text-[clamp(1.9rem,3.5vw,2.8rem)] font-bold leading-[1.2] mb-3 text-text">
@@ -34,8 +34,8 @@ export const ProductShowcase = () => {
                 onClick={() => setActiveTab(temp.id)}
                 className={`px-6 py-3 font-serif font-semibold text-[1rem] rounded-t-[16px] transition-all border-[1.5px] border-b-0 cursor-pointer flex-shrink-0 ${
                   isActive 
-                    ? 'bg-surface border-border text-text shadow-[0_-4px_10px_rgba(167,126,96,0.05)] pt-4 pb-4' 
-                    : 'bg-transparent border-transparent text-muted hover:bg-[rgba(255,255,255,0.3)] pb-2'
+                    ? 'bg-surface border-border text-text shadow-[0_-4px_10px_rgba(0,0,0,0.04)] pt-4 pb-4' 
+                    : 'bg-transparent border-transparent text-muted hover:bg-text/[0.05] pb-2'
                 }`}
               >
                 {temp.name}
@@ -44,8 +44,8 @@ export const ProductShowcase = () => {
           })}
         </div>
 
-        <div className="w-full aspect-[16/9] md:aspect-[16/7] rounded-[28px] rounded-tl-none bg-surface border-[1.5px] border-border backdrop-blur-[20px] shadow-[0_4px_24px_rgba(167,126,96,0.09)] p-6 relative z-10 transition-all">
-          <div className="w-full h-full rounded-[inherit] bg-[rgba(167,96,102,0.06)] border-2 border-dashed border-[rgba(167,96,102,0.20)] flex flex-col items-center justify-center gap-3 text-rose text-[0.88rem] font-medium">
+        <div className="w-full aspect-[16/9] md:aspect-[16/7] rounded-[28px] rounded-tl-none bg-surface border-[1.5px] border-border shadow-[0_4px_24px_rgba(0,0,0,0.05)] p-6 relative z-10 transition-all">
+          <div className="w-full h-full rounded-[inherit] bg-brand/[0.03] border-2 border-dashed border-brand/20 flex flex-col items-center justify-center gap-3 text-muted text-[0.88rem] font-medium">
             <ImageIcon width={44} height={44} strokeWidth={1.3} />
             <span>{t('showcase.preview', { name: templates.find(t => t.id === activeTab)?.name })}</span>
           </div>
