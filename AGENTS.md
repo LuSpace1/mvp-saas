@@ -16,3 +16,12 @@
 ## Convenciones
 - Sigue [CONVENTIONAL_COMMITS.md](CONVENTIONAL_COMMITS.md) para los mensajes de commit. Trabaja en `develop`; no hagas commits directos en `main`.
 - Mantén docstrings y comentarios breves en español.
+
+## Ecosistema agéntico (Linear y Notion)
+- Skills del proyecto en `.agents/skills/` (cargar bajo demanda):
+  - `session-start`: al iniciar sesión/jornada, elegir o retomar tarjeta en Linear y contextualizar su alcance con Notion. Si el usuario trae una orden directa puntual, no bloquearlo; solo avisar en 1–2 líneas si encaja con una tarjeta existente.
+  - `team-work`: cuando un desarrollador pida ponerse al día sobre cambios recientes del equipo, impacto en documentación/lineamientos y cómo probarlos según su entorno local.
+  - `doc-sync`: al verificar desvíos o actualizar documentación. **Notion es la única fuente de la verdad**; tras confirmación, replicar siempre el mismo cambio en Linear a nivel de Project (`P-MVP-1`). Si falta el MCP de Notion, detener la escritura y avisar.
+  - `session-close`: al terminar una tarea o cerrar el día; verifica commits, pregunta si corresponde ejecutar `doc-sync` y actualiza la issue en Linear usando estrictamente `Backlog`, `In Progress` y `Done`.
+- Comunicación en flujos de gestión y documentación: mensajes breves y poco técnicos por defecto (ampliar detalle técnico solo si se solicita).
+- Contradicciones o alcance nuevo: nunca limitar al usuario por la documentación; avisar de forma ligera en 1–2 líneas y registrar el cambio para ofrecer sincronizarlo con `doc-sync` al cierre.
